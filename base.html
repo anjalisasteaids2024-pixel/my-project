@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/static/style.css">
+<title>Dashboard</title>
+</head>
+
+<body>
+    <div class="topbar">
+
+    <div class="top-left">
+        <button id="menuBtn">☰</button>
+        <h3>Dashboard</h3>
+    </div>
+
+    <div class="top-right">
+        <a href="/profile" class="profile">👨‍💼</a>
+        <a href="/logout" class="logout-btn">🚪Logout</a>
+    </div>
+
+</div>
+
+
+<div class="dashboard-wrapper">
+    <div class="sidebar" id="sidebar">
+    <ul>
+    <li><a href="/home">🏠HOME</a></li>
+    <li><a href="/salesman">👨‍💼 Salesman</a></li>
+    <li><a href="/retail">🏬 Retail</a></li>
+    <li><a href="/products">📦 Product</a></li>
+    <li><li><a href="/all_orders">🛒 All Orders</a></li></li>
+    <li><a href="/visualization">📊 Visualization</a></li>
+    </ul>
+    </div>
+
+    <div class="main-content" id="main-content">
+
+    {% block content %}
+
+    {% endblock %}
+
+    </div>
+</div>
+
+<style>
+    .logout-btn{
+        display:block;
+        text-decoration:none;
+        font-size:15px;
+        font-weight:500;
+        color:#2E3A3A;
+    }
+
+    
+</style>
+
+<script src="/static/script.js"></script>
+
+</body>
+</html>

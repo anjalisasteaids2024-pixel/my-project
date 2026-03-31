@@ -1,0 +1,23 @@
+{%extends "salesman_dashboard.html" %}
+{% block content %}
+<div class="main-content" id="main-content">
+    <h2>Today's Orders</h2>
+    <table border="1">
+        <tr>
+            <th>Order ID</th>
+            <th>Retailer</th>
+            <th>Date</th>
+            <th>Time</th>
+        </tr>
+        {% for o in orders %}
+        <tr>
+            <td>{{o.order_id}}</td>
+            <td>{{o.shop_name}}</td>
+            <td>{{o.order_date}}</td>
+            <td>{{o.order_time}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+{% endblock %}

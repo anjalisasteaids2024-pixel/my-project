@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<link rel="stylesheet" href="/static/login_style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+<div class="auth-box">
+
+<!-- LOGIN FORM -->
+<form action="/login" method="POST" class="form login-form">
+
+<h2>Welcome Back 👋</h2>
+<p class="subtitle">Login to your dashboard</p>
+
+<div class="input-group">
+<input type="text" name="email" required>
+<label>Email Or Username</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<!-- ✅ ADD THIS -->
+<div class="input-group">
+    <select name="role" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="admin">Admin</option>
+        <option value="salesman">Salesman</option>
+    </select>
+</div>
+
+<button type="submit" class="login-btn">Login</button>
+
+<p class="switch">
+Don't have an account?
+<a onclick="showSignup()">Sign Up</a>
+</p>
+
+</form>
+
+
+<!-- SIGNUP FORM -->
+ <form action="/signup" method="POST" class="form signup-form">
+
+<h2>Create Account 🚀</h2>
+<p class="subtitle">Start your journey</p>
+
+<div class="input-group">
+<input type="text" name="admin_name" required>
+<label>Name</label>
+</div>
+
+<div class="input-group">
+<input type="email" name="email" required>
+<label>Email</label>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" required>
+<label>Password</label>
+</div>
+
+<!-- ✅ ADD THIS -->
+<div class="input-group">
+    <select name="role" required>
+        <option value="" disabled selected>Select Role</option>
+        <option value="admin">Admin</option>
+        <!-- <option value="salesman">Salesman</option> -->
+    </select>
+</div>
+
+<button type="submit" class="signup-btn">Create Account</button>
+
+<p class="switch">
+Already have account?
+<a onclick="showLogin()">Sign In</a>
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="/static/login_script.js"></script>
+
+</body>
+</html>

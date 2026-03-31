@@ -1,0 +1,66 @@
+{% extends "salesman_base.html" %}
+
+{% block content %}
+
+<h2>{{ skus[0].products_name }} ({{ skus[0].company }})</h2>
+
+<form action="/submit_order/{{shop_id}}" method="POST">
+
+<table border="1">
+<tr>
+<th>Weight</th>
+<th>Price</th>
+<th>Stock</th>
+<th>Quantity</th>
+<th>Action</th>
+</tr>
+
+{% for s in skus %}
+<tr>
+
+<td>{{ s.weight }}</td>
+<td>{{ s.price }}</td>
+<td>{{ s.stock }}</td>
+
+<td>
+<input type="number"
+id="qty{{s.sku_id}}"
+name="qty_{{s.sku_id}}"
+value="0"
+min="0"
+style="width:60px;">
+</td>
+
+<td>
+<button type="button" onclick="addItem('{{s.sku_id}}')">+</button>
+<button type="button" onclick="removeItem('{{s.sku_id}}')">-</button>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br><br>
+
+<button type="submit">Submit Order</button>
+
+</form>
+
+<script>
+
+function addItem(id){
+    let qty = document.getElementById("qty"+id)
+    qty.value = Number(qty.value) + 1
+}
+
+function removeItem(id){
+    let qty = document.getElementById("qty"+id)
+    if(Number(qty.value) > 0){
+        qty.value = Number(qty.value) - 1
+    }
+}
+
+</script>
+
+{% endblock %}

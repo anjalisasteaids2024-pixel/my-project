@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<a href="/retail">
+    <button>⬅ Back</button>
+</a>
+<title>Add Retail</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #8fa3ad, #9fa8b5);
+}
+
+.form-card{
+    width:300px;
+    background:#cfd8dc;
+    padding:20px;
+    border-radius:15px;
+    margin:50px 0 0 20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+h2{
+    margin-left:20px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+}
+
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+button{
+    margin-top:15px;
+    padding:8px 15px;
+    background:#2aa198;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#21867a;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Add Retail</h2>
+
+<form method="POST" action="/insert_retail">
+
+Shop_Name:
+<input type="text" name="shop_name"><br><br>
+
+Owner:
+<input type="text" name="owner"><br><br>
+
+Address:
+<input type="text" name="address"><br><br>
+
+City:
+<input type="text" name="city"><br><br>
+
+Mobile:
+<input type="text" name="mobile"><br><br>
+
+<button type="submit">Add</button>
+
+</form>
+
+</body>
+</html>

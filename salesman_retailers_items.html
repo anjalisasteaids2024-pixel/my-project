@@ -1,0 +1,38 @@
+{% extends "salesman_base.html" %}
+
+{% block content %}
+
+<h2>Products</h2>
+
+<form method="GET" action="">
+    <input type="text" name="search"
+           placeholder="Search product name"
+           value="{{ request.args.get('search','') }}">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<table border="1">
+<tr>
+<th>Product</th>
+<th>Company</th>
+</tr>
+
+{% for p in products %}
+<tr>
+
+<td>
+    <a href="/salesman_product_skus/{{ p.products_id }}/{{ shop_id }}" class="open">
+        {{ p.products_name }}
+    </a>
+</td>
+
+<td>{{ p.company }}</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

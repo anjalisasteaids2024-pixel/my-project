@@ -1,0 +1,35 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+    <a href="/salesman">
+        <button type="button">⬅ Back</button>
+    </a>
+
+    <h2>Edit Salesman</h2>
+
+    <div class="form-card">
+
+
+    <form method="POST" action="/update">
+        
+
+
+    <input type="hidden" name="id" value="{{data[0]}}">
+
+    Name
+    <input type="text" name="name" value="{{data[1]}}"><br><br>
+
+    Phone
+    <input type="text" name="phone" value="{{data[2]}}"><br><br>
+
+    Area
+    <input type="text" name="area" value="{{data[3]}}"><br><br>
+
+    <button type="submit">Update</button>
+
+    </form>
+
+    </div>
+{% endblock %}

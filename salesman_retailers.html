@@ -1,0 +1,32 @@
+{% extends "salesman_base.html" %}
+
+{% block content %}
+
+
+<h1 style="color:black;">Retailers Page</h1>
+<form method="GET" action="/salesman_retailers">
+<input type="text" name="search" placeholder="Search retailer name">
+<button type="submit">Search</button>
+</form>
+
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Shop Name</th>
+<th>Owner</th>
+<th>Items</th>
+</tr>
+
+
+{% for shop in shops %}
+<tr>
+    <td>{{ shop.shop_id }}</td>
+    <td>{{ shop.shop_name }}</td>
+    <td>{{ shop.owner }}</td>
+    <td>{{ shop["items"] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

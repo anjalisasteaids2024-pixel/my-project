@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<h2 style="margin-bottom:10px;">Order Products</h2>
+
+<a href="/home" class="back-btnn">⬅ Back to Orders</a>
+
+<!-- <table border="1">
+<tr>
+<th>Product Name</th>
+<th>Quantity</th>
+</tr>
+
+{% for p in products %}
+<tr>
+<td>{{ p[0] }}</td>
+<td>{{ p[1] }}</td>
+</tr>
+{% endfor %} -->
+
+<table border="1" style="border-collapse: collapse; width:60%;">
+<tr style="background:#f2f2f2;">
+<th>Product Name</th>
+<th>Quantity</th>
+</tr>
+
+{% for p in products %}
+<tr>
+<td>{{p[0]}}</td>
+<td>{{p[1] }}</td>
+</tr>
+{% endfor %}
+
+<tr style="background:#f9f9f9;">
+<td><b>Total Items</b></td>
+<td><b>{{total}}</b></td>
+</tr>
+
+</table>
+
+<style>
+.back-btnn{
+    background-color:#1FA3A6;
+    color:white;
+    padding:8px 14px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.back-btnn:hover{
+    background-color:#0056b3;
+}
+</style>
+
+<!-- </table> -->
+{% endblock %}

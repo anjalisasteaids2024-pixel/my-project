@@ -1,0 +1,148 @@
+*{
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(270deg,#8FAFB2,#A7A9C6,#6C63FF);
+background-size:600% 600%;
+animation:gradientMove 12s ease infinite;
+}
+
+/* animated background */
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* container */
+
+.auth-box{
+width:380px;
+padding:40px;
+border-radius:18px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(14px);
+box-shadow:0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* forms */
+
+.form{
+display:flex;
+flex-direction:column;
+text-align:center;
+}
+
+.signup-form{
+display:none;
+}
+
+.subtitle{
+font-size:14px;
+color:#444;
+margin-bottom:20px;
+}
+
+/* floating inputs */
+
+.input-group{
+position:relative;
+margin:14px 0;
+}
+
+.input-group input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ccc;
+outline:none;
+}
+
+.input-group label{
+position:absolute;
+left:12px;
+top:12px;
+color:#777;
+transition:0.3s;
+background:white;
+padding:0 5px;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label{
+top:-8px;
+font-size:12px;
+color:#6C63FF;
+}
+
+/* buttons */
+
+button{
+padding:12px;
+border:none;
+border-radius:8px;
+color:white;
+font-size:15px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+.login-btn{
+background:#1FA3A6;
+}
+
+.signup-btn{
+background:#6C63FF;
+}
+
+/* hover effects */
+
+.login-btn:hover{
+transform:scale(1.03);
+background:#17888a;
+}
+
+.signup-btn:hover{
+transform:scale(1.03);
+background:#554ee0;
+}
+
+/* links */
+
+.switch{
+margin-top:18px;
+font-size:14px;
+}
+
+.switch a{
+color:#6C63FF;
+font-weight:bold;
+cursor:pointer;
+}
+
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-bottom: 2px solid #aaa;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+    color: #333;
+}
+
+/* label animation */
+.input-group select:focus + label,
+.input-group select:valid + label {
+    top: -10px;
+    font-size: 12px;
+    color: #6c63ff;
+}

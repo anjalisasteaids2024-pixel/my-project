@@ -1,0 +1,36 @@
+{% extends "salesman_base.html" %}
+
+{% block content %}
+
+<h2>Order History</h2>
+
+<table border="1">
+<tr>
+<th>Order ID</th>
+<th>Shop</th>
+<th>Date</th>
+<th>Total Items</th>
+<th>View</th>
+<th>Bill</th>
+</tr>
+
+{% for o in orders %}
+<tr>
+<td>{{ o.order_id}}</td>
+<td>{{ o.shop_name }}</td>
+<td>{{ o.order_date}}</td>
+<td>{{ o.total_items}}</td>
+<td>
+    <a href="{{ url_for('order_details', order_id=o.order_id) }}" class="view_btn">👁‍🗨 </a>
+</td>
+
+<td>
+<a href="{{ url_for('generate_bill', order_id=o.order_id) }}" class="view_btn">🧾 </a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}

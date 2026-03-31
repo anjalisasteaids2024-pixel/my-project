@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🔥 TOP BUTTONS -->
+<div style="margin-bottom:10px;">
+
+    <a href="/products" class="back-btn">⬅ Back</a>
+    <br><br>
+    <a href="/add_sku/{{ products_id }}">
+        <button>+ Add SKU</button>
+    </a>
+
+</div>
+
+<h2>{{ product[0] }} - Variants</h2>
+
+<div class="form-card">
+
+<table>
+<tr>
+    <th>SKU ID</th>
+    <th>Price</th>
+    <th>Weight</th>
+    <th>Stock</th>
+    <th>Action</th>
+</tr>
+
+{% for s in skus %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>{{ s[3] }}</td>
+
+    <td>
+        <!-- ✅ SAME STYLE BUTTONS -->
+        <a href="/edit_sku/{{ s[0] }}" class="btn-edit">✏ Edit</a>
+        <a href="/delete_sku/{{ s[0] }}" class="btn-delete">🗑 Delete</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+<style>
+.back-btn{
+    background-color:#1FA3A6;
+    color:white;
+    padding:8px 14px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background-color:#0056b3;
+}
+</style>
+
+
+{% endblock %}

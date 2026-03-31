@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- 🔥 BUTTONS -->
+<div style="margin-bottom:10px;">
+
+    <a href="/product_skus/{{ products_id }}" class="back-btn">⬅ Back</a>
+
+</div>
+
+<h2>Add SKU</h2>
+
+<div class="form-card">
+
+<form method="POST">
+
+<label>Price</label>
+<input type="text" name="price">
+
+<label>Weight</label>
+<input type="text" name="weight">
+
+<label>Stock</label>
+<input type="text" name="stock">
+
+<button type="submit">Add SKU</button>
+
+</form>
+
+</div>
+
+<style>
+.back-btn{
+    background-color:#1FA3A6;
+    color:white;
+    padding:8px 14px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background-color:#0056b3;
+}
+</style>
+
+{% endblock %}

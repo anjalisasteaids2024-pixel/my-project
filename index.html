@@ -1,0 +1,45 @@
+
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="main-content" id="main-content">
+
+    
+    
+    <h2>Today Orders</h2>
+    
+
+    <table border="1">
+        <tr>
+            <th>Order ID</th>
+            <th>Shop Id</th>
+            <th>Salesman Id</th>
+            <th>Order Date</th>
+            <th>Order Time</th>
+            <th>View Products</th>
+            <th>View Bill</th>
+        </tr>
+
+        {% for order in orders %}
+        <tr>
+            <td>{{order[0]}}</td>
+            <td>{{order[1]}}</td>
+            <td>{{order[2]}}</td>
+            <td>{{order[3]}}</td>
+            <td>{{order[4]}}</td>
+            <td>
+                <a href="/order_products/{{ order[0] }}">👁‍🗨</a>
+            </td>
+            <td>
+                <a href="/generate_bill/{{order[0]}}">🧾</a>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

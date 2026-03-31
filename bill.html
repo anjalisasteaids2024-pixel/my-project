@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Sales Receipt</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+.receipt-box{
+    width:600px;
+    margin:auto;
+    margin-top:40px;
+    border:2px solid #1FA3A6;
+    padding:20px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.shop-title{
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.shop-details{
+    text-align:center;
+    font-size:14px;
+    margin-bottom:10px;
+    color:#555;
+}
+
+hr{
+    border:1px dashed #bbb;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+
+th{
+    border-bottom:2px solid #1FA3A6;
+    padding:6px;
+    font-size:14px;
+    color:#1FA3A6;
+}
+
+td{
+    padding:6px;
+    text-align:center;
+    font-size:14px;
+    color:#333;
+}
+
+.total{
+    margin-top:10px;
+    text-align:right;
+    font-size:16px;
+    font-weight:bold;
+    color:#000;
+}
+
+button{
+    margin-top:15px;
+    padding:10px;
+    cursor:pointer;
+    width:100%;
+    background:#1FA3A6;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:10px;
+    font-size:13px;
+    color:#666;
+}
+
+@media print{
+    button{
+        display:none;
+    }
+
+    body{
+        background:white;
+    }
+
+    .receipt-box{
+        box-shadow:none;
+    }
+}
+
+</style>
+
+<script>
+function printReceipt(){
+    window.print();
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="receipt-box">
+
+<div class="shop-title">{{ shop.shop_name }}</div>
+
+<div class="shop-details">
+Owner: {{ shop.owner }}<br>
+{{ shop.address }}, {{ shop.city }}<br>
+Phone: {{ shop.mobile }}
+</div>
+
+<hr>
+
+<p>
+<strong>Order ID:</strong> {{ order_id }}<br>
+<strong>Date:</strong> {{ today }}
+</p>
+
+<hr>
+
+<table>
+
+<tr>
+<th>Sr.No</th>
+<th>Product Name</th>
+<th>Price</th>
+<th>Qty</th>
+<th>Discount</th>
+<th>GST</th>
+<th>Total</th>
+</tr>
+
+{% for i in items %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ i.name }}</td>
+<td>₹{{ i.price }}</td>
+<td>{{ i.quantity }}</td>
+<td>{{ i.discount }}%</td>
+<td>{{ i.GST }}%</td>
+<td>₹{{ "%.2f"|format(i.total) }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<div class="total">
+Grand Total: ₹{{ "%.2f"|format(grand_total) }}
+</div>
+
+<hr>
+
+<div class="footer">
+Thank you for your purchase! 😊
+</div>
+
+<button onclick="printReceipt()">Print / Download PDF</button>
+
+</div>
+
+</body>
+</html>

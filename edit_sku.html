@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<a href="/sku">
+    <button type="button">⬅ Back</button>
+</a>
+<h2>Edit SKU</h2>
+
+<div class="form-card">
+
+<form method="POST">
+
+<label>Price</label>
+<input type="number" name="price" value="{{ sku.price }}">
+
+<label>Weight</label>
+<input type="number" name="weight" value="{{ sku.weight }}">
+
+<label>Stock</label>
+<input type="number" name="stock" value="{{ sku.stock }}">
+
+<button type="submit">Update</button>
+
+</form>
+
+</div>
+
+
+
+{% endblock %}

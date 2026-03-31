@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Products</title>
+
+<style>
+
+/* PAGE */
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #8fa3ad, #9fa8b5);
+}
+
+/* CARD */
+.form-card{
+    width:300px;
+    background:#cfd8dc;
+    padding:20px;
+    border-radius:15px;
+    margin:50px 0 0 20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+h2{
+    margin-left:20px;
+}
+
+/* LABEL */
+label{
+    display:block;
+    margin-top:10px;
+    font-size:14px;
+}
+
+/* INPUT */
+input{
+    width:100%;
+    padding:8px;
+    margin-top:5px;
+    border-radius:8px;
+    border:1px solid #ccc;
+}
+
+</style>
+</head>
+<body>
+    <a href="/products">
+        <button type="button">⬅ Back</button>
+    </a>
+    <h2>Edit products</h2>
+
+    <div class="form-card">
+
+    <form method="POST" action="/update_products">
+
+    <input type="hidden" name="products_id" value="{{data[0]}}">
+
+    products_Name
+    <input type="text" name="products_name" value="{{data[1]}}"><br><br>
+
+    Company
+    <input type="text" name="company" value="{{data[2]}}"><br><br>
+
+    Quantity
+    <input type="text" name="quantity" value="{{data[3]}}"><br><br>
+
+    <button type="submit">Update</button>
+
+    </form>
+
+    </div>
+</body>
+</html>

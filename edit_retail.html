@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+    <a href="/retail">
+        <button type="button">⬅ Back</button>
+    </a>
+
+    <h2>Edit Retail</h2>
+
+    <div class="form-card">
+
+    <form method="POST" action="/update_retail">
+
+    <input type="hidden" name="shop_id" value="{{data[0]}}">
+
+    Shop_Name
+    <input type="text" name="shop_name" value="{{data[1]}}"><br><br>
+
+    Owner
+    <input type="text" name="owner" value="{{data[2]}}"><br><br>
+
+    Address
+    <input type="text" name="address" value="{{data[3]}}"><br><br>
+
+    City
+    <input type="text" name="city" value="{{data[4]}}"><br><br>
+
+    Mobile
+    <input type="text" name="mobile" value="{{data[5]}}"><br><br>
+    <button type="submit">Update</button>
+
+    </form>
+
+    </div>
+{% endblock %}

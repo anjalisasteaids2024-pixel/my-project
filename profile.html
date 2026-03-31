@@ -1,0 +1,67 @@
+{% if role == "Admin" %}
+    {% extends "base.html" %}
+{% else %}
+    {% extends "salesman_base.html" %}
+{% endif %}
+
+{% block content %}
+
+<!-- ✅ FIXED BACK BUTTON -->
+{% if role == "Admin" %}
+    <a href="{{ url_for('home') }}" class="back-btn">⬅ Back</a>
+{% else %}
+    <a href="{{ url_for('salesman_dashboard') }}" class="back-btn">⬅ Back</a>
+{% endif %}
+
+<h2>{{role}} Profile</h2>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<td>{{ user.admin_id if role=="Admin" else user.id }}</td>
+</tr>
+
+<tr>
+<th>Name</th>
+<td>{{ user.admin_name if role=="Admin" else user.name }}</td>
+</tr>
+
+<tr>
+<th>Email</th>
+<td>{{ user.email }}</td>
+</tr>
+
+{% if role=="Salesman" %}
+
+<tr>
+<th>Phone</th>
+<td>{{ user.phone }}</td>
+</tr>
+
+<tr>
+<th>Area</th>
+<td>{{ user.area }}</td>
+</tr>
+
+{% endif %}
+
+</table>
+
+<style>
+.back-btn{
+    background-color:#1FA3A6;
+    color:white;
+    padding:8px 14px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background-color:#0056b3;
+}
+</style>
+
+{% endblock %}

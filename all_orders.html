@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>All Orders</h2>
+
+<table border="1">
+<tr>
+<th>Order ID</th>
+<th>Shop</th>
+<th>Salesman</th>
+<th>Date</th>
+<th>Time</th>
+<th>View</th>
+<th>Bill</th>
+</tr>
+
+{% for o in orders %}
+<tr>
+<td>{{o[0]}}</td>
+<td>{{o[1]}}</td>
+<td>{{o[2]}}</td>
+<td>{{o[3]}}</td>
+<td>{{o[4]}}</td>
+<td><a href="/order_details/{{o[0]}}" class="view_btn">👁‍🗨 </a></td>
+<td><a href="/generate_bill/{{o[0]}}" class="view_btn">🧾 </a></td>
+</tr>
+{% endfor %}
+
+</table>
+
+{% endblock %}
+
